@@ -1,4 +1,4 @@
-# 🔗 TinyURL Clone
+# 🔗 TinyURL
 A simple, fast, and reliable URL shortener that makes sharing links effortless. Create a short link in seconds, generate a QR code for it, and share it anywhere.
 
 ---
