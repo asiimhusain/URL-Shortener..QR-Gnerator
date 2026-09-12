@@ -1,70 +1,64 @@
-# 🔗 TinyURL
-A simple, fast, and reliable URL shortener that makes sharing links effortless. Create a short link in seconds, generate a QR code for it, and share it anywhere.
+<div align="center">
+
+# ⚡ TINYURL PLATFORM
+
+**Next-Gen URL Engine & QR Studio**
+
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![Python](https://img.shields.io/badge/Python_3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+
+*Ultra-fast • Minimalist • Interactive Physics • Serverless Ready*
+
+</div>
 
 ---
 
-## 📌 What’s This Project About?
-The idea behind this TinyURL clone is to simplify link sharing. Instead of dealing with long, cumbersome URLs, you can instantly create a concise link and a corresponding QR code. Whether you're sharing on social media, in a document, or just tidying up your links, this tool helps you do it quickly and without any fuss.
+### ✨ Features
 
----
-**NOTE:**
-Almost 60% Code is written through Vibe Coding [LLMs, Python Website and Other Resources]
-
-## 🌐 Live Demo [RENDER]
-👉 https://tinyurl-chvx.onrender.com
-
----
-
-## ✨ Key Features
-- ✂️ **Shorten URLs**: Instantly convert long URLs into short, shareable links.  
-- 📱 **QR Code Generation**: Automatically generate a QR code for every shortened link.  
-- 📊 **Click Analytics (Optional)**: Track basic click statistics for your links.  
-- 🖥️ **Responsive Design**: Works seamlessly on both desktop and mobile devices.  
-- 🌍 **Accessible Anywhere**: Hosted online for easy access from any location.  
+| Feature | Details |
+| :--- | :--- |
+| ⚡ **URL Shortener** | Instant 6-character collision-free link generation |
+| 🔍 **Link Expander** | Reveal destination URLs safely before navigating |
+| 📷 **Modal QR Scanner** | Smooth centered live camera scanner |
+| 🎨 **QR Studio** | Dynamic multi-format generator (PNG / SVG / JPEG) |
+| 🌌 **Particle Physics** | Interactive 135-particle repel canvas background |
 
 ---
 
-## 📡 Tech Stack
-| Area      | Tools & Technologies                                 |
-|-----------|------------------------------------------------------|
-| Frontend  | HTML5, CSS3, JavaScript (Vanilla)                    |
-| Backend   | Node.js, Express.js                                  |
-| Database  | MongoDB                                              |
-| APIs      | QR Code API, Plotly.js / Chart.js (for analytics)    |
-| DevOps    | Git, GitHub, Render                                  |
+### 🛠️ Quickstart
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Environment configuration
+echo "MONGO_URI=mongodb+srv://user:pass@cluster.mongodb.net/tinyurl" > .env
+
+# 3. Launch server
+uvicorn app.main:app --port 8000
+```
 
 ---
 
-## ⚠️ A Note on Hosting
-This project is hosted on Render’s free tier, which makes it accessible to everyone. However, keep in mind:
-- **Cold Starts**: The server may take a few seconds to respond after inactivity.  
-- **Traffic Delays**: High traffic might cause temporary slowdowns.  
+### 📂 Structure
+
+```
+TinyUrl/
+├── api/index.py        # Vercel Serverless Gateway
+├── app/                # FastAPI Core Application
+│   ├── routes/         # API & Page Handlers
+│   ├── services/       # URL Engine & Normalizer
+│   └── database.py     # MongoDB Connection Pool
+├── static/             # CSS Design System & JS Modules
+└── templates/          # Responsive Dark Views
+```
 
 ---
 
-## 🛠️ Challenges Faced
-- Backend routing without conflicts.  
-- URL validation for malformed/invalid inputs.  
-- Smooth QR Code API integration.  
-- Cross-browser compatibility.  
-- Secure deployment with environment variables.  
+<div align="center">
 
----
+Created by **Asim Husain**
 
-## 📚 What I Learned
-- Full-stack development with Express.js.  
-- Effective use of third-party APIs.  
-- Robust form validation and user input handling.  
-- Cloud deployment on Render.  
-- Performance optimization for a responsive UX.  
-
----
-
-## 👨‍💻 Made By
-Made with ❤️ by **Asim Husain** www.asimhusain.dev
-
----
-
-## 📄 License
-This project is licensed under the **MIT License**.  
-Feel free to fork, modify, or build upon it! See the LICENSE file for details.
+</div>

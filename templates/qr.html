@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinyURL Platform - QR Code Studio</title>
+  <meta name="description" content="Generate high-resolution PNG, SVG, and JPEG QR codes." />
+  <link rel="icon" href="/static/images/favicon.png" type="image/x-icon" />
+  
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Background Canvas Layer -->
+  <canvas id="nokey"></canvas>
+
+  <!-- Header -->
+  <header class="ag-header">
+    <div class="ag-header-inner">
+      <div class="ag-brand-group">
+        <a href="/" class="ag-brand">
+          <span class="ag-brand-logo"><span class="ag-logo-icon"></span> TinyURL Platform</span>
+        </a>
+        <span class="ag-byline">by <a href="https://www.asimhusain.dev" target="_blank" rel="noopener" class="ag-author-link">Asim Husain</a></span>
+      </div>
+
+      <div class="ag-header-right">
+        <ul class="ag-nav-links">
+          <li class="ag-nav-item"><a href="/">Shorten</a></li>
+          <li class="ag-nav-item"><a href="/unshort">Unshorten</a></li>
+          <li class="ag-nav-item"><a href="/qr" class="active">QR Studio</a></li>
+        </ul>
+
+        <button class="ag-theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme" title="Toggle Theme">
+          <svg id="themeIconSun" class="ag-theme-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="themeIconMoon" class="ag-theme-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <button class="ag-mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Main Wrapper -->
+  <main class="ag-hero-wrapper">
+    <h1 class="ag-hero-title">
+      Generate custom QR codes with vector precision
+    </h1>
+
+    <div class="ag-card-workspace" style="max-width: 900px;">
+      <div class="ag-qr-grid">
+        <!-- Controls Column with centered DOWNLOAD & SHARE buttons at bottom -->
+        <div class="ag-qr-controls">
+          <div class="ag-form-group">
+            <label class="ag-label" for="qrInput">Content or URL</label>
+            <input type="text" id="qrInput" class="ag-select" placeholder="Enter text or URL..." value="https://example.com" aria-label="QR Input" />
+          </div>
+
+          <div class="ag-form-group">
+            <label class="ag-label" for="qrFormat">Format</label>
+            <select id="qrFormat" class="ag-select">
+              <option value="png">PNG (Raster Image)</option>
+              <option value="svg">SVG (Vector Graphics)</option>
+              <option value="jpeg">JPEG (High Density)</option>
+            </select>
+          </div>
+
+          <div class="ag-form-group" style="margin-bottom: 20px;">
+            <label class="ag-label" for="qrSize">Resolution</label>
+            <select id="qrSize" class="ag-select">
+              <option value="128x128">128 x 128 px (Compact)</option>
+              <option value="256x256">256 x 256 px (Standard)</option>
+              <option value="512x512" selected>512 x 512 px (High Definition)</option>
+              <option value="1024x1024">1024 x 1024 px (Ultra HD)</option>
+            </select>
+          </div>
+
+          <!-- Bottom Center Buttons under Input Fields -->
+          <div class="ag-qr-actions-centered">
+            <button class="ag-submit-action" onclick="downloadQR()">DOWNLOAD</button>
+            <button class="ag-submit-action" onclick="shareQR()">SHARE</button>
+          </div>
+        </div>
+
+        <!-- Preview Panel (Displaying QR Code Only) -->
+        <div class="ag-preview-panel">
+          <div class="ag-preview-img-frame">
+            <img id="qrImagePreview" src="https://api.qrserver.com/v1/create-qr-code/?data=https%3A%2F%2Fexample.com&size=512x512&format=png" alt="Live QR Preview" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Clean Compact Footer -->
+  <footer class="ag-footer">
+    <p>© 2026 TinyURL Platform. Created by <a href="https://www.asimhusain.dev" target="_blank" rel="noopener" class="ag-author-link">Asim Husain</a>.</p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/qr.js"></script>
+</body>
+</html>

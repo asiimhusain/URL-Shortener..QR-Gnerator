@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinyURL</title>
+  <meta name="description" content="Sleek, high-speed URL shortener, link expander, and QR code studio." />
+  <link rel="icon" href="/static/images/favicon.png" type="image/x-icon" />
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Background Canvas Layer -->
+  <canvas id="nokey"></canvas>
+
+  <!-- Navigation Header -->
+  <header class="ag-header">
+    <div class="ag-header-inner">
+      <div class="ag-brand-group">
+        <a href="/" class="ag-brand">
+          <span class="ag-brand-logo"><span class="ag-logo-icon"></span> TinyURL Platform</span>
+        </a>
+        <span class="ag-byline">by <a href="https://www.asimhusain.dev" target="_blank" rel="noopener"
+            class="ag-author-link">Asim Husain</a></span>
+      </div>
+
+      <div class="ag-header-right">
+        <ul class="ag-nav-links">
+          <li class="ag-nav-item"><a href="/" class="active">Shorten</a></li>
+          <li class="ag-nav-item"><a href="/unshort">Unshorten</a></li>
+          <li class="ag-nav-item"><a href="/qr">QR Studio</a></li>
+        </ul>
+
+        <button class="ag-theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme" title="Toggle Theme">
+          <svg id="themeIconSun" class="ag-theme-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" class="ag-theme-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="ag-mobile-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Main Workspace -->
+  <main class="ag-hero-wrapper">
+    <h1 class="ag-hero-title">
+      Turn long links into simple ones.
+    </h1>
+
+    <div id="workspace" class="ag-card-workspace">
+      <div class="ag-pill-input-group">
+        <input type="text" id="urlInput" class="ag-input-field" placeholder="Paste your long link here..."
+          aria-label="URL Input" />
+        <div class="ag-action-cluster">
+          <button class="ag-scan-icon-btn" onclick="openQRScanner()" title="Scan QR" aria-label="Scan QR">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" class="ag-scan-svg">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M18 18h3v3h-3z"></path>
+              <path d="M14 18v3"></path>
+              <path d="M18 14h3"></path>
+            </svg>
+          </button>
+          <button id="shortenBtn" class="ag-submit-action" onclick="shortenLink()">SUBMIT</button>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div id="resultCard" class="ag-result-card">
+        <div class="ag-result-row">
+          <a id="resultLink" class="ag-result-link" href="#" target="_blank"
+            rel="noopener">https://tinyurl.app/abc123</a>
+          <div class="ag-action-group">
+            <button class="ag-submit-action" onclick="copyShortLink()">COPY</button>
+            <button class="ag-submit-action" onclick="toggleQRExpand()">QR CODE</button>
+            <button class="ag-submit-action" onclick="shareShortLink()">SHARE</button>
+          </div>
+        </div>
+
+        <div id="qrExpandSec" class="ag-qr-expand">
+          <div class="ag-qr-canvas-frame">
+            <canvas id="qrCanvas"></canvas>
+          </div>
+          <div>
+            <button class="ag-submit-action" onclick="downloadResultQR()">DOWNLOAD</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Clean Compact Footer -->
+  <footer class="ag-footer">
+    <p>©TinyURL Platform. Created by <a href="https://www.asimhusain.dev" target="_blank" rel="noopener"
+        class="ag-author-link">Asim Husain</a>.</p>
+  </footer>
+
+  <!-- Camera QR Scanner Modal -->
+  <div id="qrScannerModal" class="ag-modal-backdrop">
+    <div class="ag-modal-dialog">
+      <div class="ag-modal-header">
+        <h3 class="ag-modal-title">Camera QR Scanner</h3>
+        <button class="ag-btn-close" onclick="closeQRScanner()">&times;</button>
+      </div>
+      <div id="scannerReader" style="width: 100%; border-radius: 12px; overflow: hidden;"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/script.js"></script>
+</body>
+
+</html>
