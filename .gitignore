@@ -2,6 +2,7 @@
 .env
 
 # Python virtual environment and bytecode
+.venv
 .venv/
 __pycache__/
 *.py[cod]
