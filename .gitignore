@@ -1,1 +1,10 @@
+# Local environment variables
 .env
+.env.*
+# Python virtual environment and bytecode
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local Vercel project settings
+.vercel/
