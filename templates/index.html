@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TinyURL</title>
+  <title>TnyURL</title>
   <meta name="description" content="Sleek, high-speed URL shortener, link expander, and QR code studio." />
   <link rel="icon" href="/static/images/favicon.png" type="image/x-icon" />
 
@@ -24,7 +24,7 @@
     <div class="ag-header-inner">
       <div class="ag-brand-group">
         <a href="/" class="ag-brand">
-          <span class="ag-brand-logo"><span class="ag-logo-icon"></span> TinyURL Platform</span>
+          <span class="ag-brand-logo"><span class="ag-logo-icon"></span> TnyURL Platform</span>
         </a>
         <span class="ag-byline">by <a href="https://www.asimhusain.dev" target="_blank" rel="noopener"
             class="ag-author-link">Asim Husain</a></span>
@@ -70,7 +70,7 @@
     <div id="workspace" class="ag-card-workspace">
       <div class="ag-pill-input-group">
         <input type="text" id="urlInput" class="ag-input-field" placeholder="Paste your long link here..."
-          aria-label="URL Input" />
+          aria-label="URL Input" aria-describedby="urlInputError" />
         <div class="ag-action-cluster">
           <button class="ag-scan-icon-btn" onclick="openQRScanner()" title="Scan QR" aria-label="Scan QR">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -84,19 +84,24 @@
               <path d="M18 14h3"></path>
             </svg>
           </button>
-          <button id="shortenBtn" class="ag-submit-action" onclick="shortenLink()">SUBMIT</button>
+          <button id="shortenBtn" class="ag-submit-action ag-submit-icon-button" onclick="shortenLink()" aria-label="Shorten URL" title="Shorten URL">
+            <svg class="ag-submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12h15m-6-6 6 6-6 6" />
+            </svg>
+          </button>
         </div>
       </div>
 
       <!-- Result Card -->
+      <p id="urlInputError" class="ag-input-error" role="alert"></p>
       <div id="resultCard" class="ag-result-card">
         <div class="ag-result-row">
           <a id="resultLink" class="ag-result-link" href="#" target="_blank"
-            rel="noopener">https://tinyurl.app/abc123</a>
+            rel="noopener">https://tnyurl.example/abc123</a>
           <div class="ag-action-group">
             <button class="ag-submit-action" onclick="copyShortLink()">COPY</button>
             <button class="ag-submit-action" onclick="toggleQRExpand()">QR CODE</button>
-            <button class="ag-submit-action" onclick="shareShortLink()">SHARE</button>
+            <button class="ag-submit-action ag-action-filled" onclick="shareShortLink()">SHARE</button>
           </div>
         </div>
 
@@ -105,7 +110,7 @@
             <canvas id="qrCanvas"></canvas>
           </div>
           <div>
-            <button class="ag-submit-action" onclick="downloadResultQR()">DOWNLOAD</button>
+            <button class="ag-submit-action ag-action-filled" onclick="downloadResultQR()">DOWNLOAD</button>
           </div>
         </div>
       </div>
@@ -114,7 +119,7 @@
 
   <!-- Clean Compact Footer -->
   <footer class="ag-footer">
-    <p>©TinyURL Platform. Created by <a href="https://www.asimhusain.dev" target="_blank" rel="noopener"
+    <p>©TnyURL Platform. Created by <a href="https://www.asimhusain.dev" target="_blank" rel="noopener"
         class="ag-author-link">Asim Husain</a>.</p>
   </footer>
 

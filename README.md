@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ TINYURL PLATFORM
+# ⚡ TNYURL PLATFORM
 
 **Next-Gen URL Engine & QR Studio**
 
@@ -45,7 +45,7 @@ uvicorn app.main:app --port 8000
 ### 📂 Structure
 
 ```
-TinyUrl/
+TnyURL/
 ├── api/index.py        # Vercel Serverless Gateway
 ├── app/                # FastAPI Core Application
 │   ├── routes/         # API & Page Handlers

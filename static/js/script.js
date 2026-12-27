@@ -14,12 +14,13 @@ async function shortenLink() {
 
   const originalUrl = input.value.trim();
   if (!originalUrl) {
-    showToast("Please enter a valid URL", "error");
+    setAddressInvalid(input, true);
     return;
   }
+  setAddressInvalid(input, false);
 
   btn.disabled = true;
-  btn.textContent = "Processing...";
+  btn.setAttribute("aria-busy", "true");
 
   try {
     const res = await fetch("/api/shorten", {
@@ -27,6 +28,11 @@ async function shortenLink() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ originalUrl }),
     });
+
+    if (res.status === 400) {
+      if (input.value.trim() === originalUrl) setAddressInvalid(input, true);
+      return;
+    }
 
     const data = await res.json();
 
@@ -46,7 +52,7 @@ async function shortenLink() {
     showToast(err.message || "Failed to shorten URL", "error");
   } finally {
     btn.disabled = false;
-    btn.textContent = "SUBMIT";
+    btn.removeAttribute("aria-busy");
   }
 }
 
@@ -92,7 +98,7 @@ function downloadResultQR() {
   if (!canvas) return;
 
   const a = document.createElement("a");
-  a.download = "tinyurl-qr.png";
+  a.download = "tnyurl-qr.png";
   a.href = canvas.toDataURL("image/png");
   a.click();
 }
@@ -119,7 +125,10 @@ async function openQRScanner() {
       { fps: 15, qrbox: { width: 220, height: 220 } },
       (decodedText) => {
         const input = document.getElementById("urlInput");
-        if (input) input.value = decodedText;
+        if (input) {
+          input.value = decodedText;
+          setAddressInvalid(input, false);
+        }
         closeQRScanner();
         showToast("QR Code scanned!");
       },
@@ -150,6 +159,7 @@ async function closeQRScanner() {
 document.addEventListener("DOMContentLoaded", () => {
   const input = document.getElementById("urlInput");
   if (input) {
+    input.addEventListener("input", () => setAddressInvalid(input, false));
     input.addEventListener("keypress", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();

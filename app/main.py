@@ -6,7 +6,7 @@ from app.routes.api import router as api_router
 from app.routes.pages import router as pages_router
 
 app = FastAPI(
-    title="TinyURL SaaS Platform",
+    title="TnyURL SaaS Platform",
     description="Enterprise-grade URL shortener, unshortener, and QR code generator platform",
     version="2.0.0"
 )

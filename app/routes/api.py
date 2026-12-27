@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Request, HTTPException, status
 from app.models.link import ShortenRequest, ShortenResponse, UnshortenRequest, UnshortenResponse
-from app.services.url_service import create_short_link, resolve_short_url
+from app.services.url_service import create_short_link, normalize_url, resolve_short_url
 
 router = APIRouter(prefix="/api", tags=["API"])
 
@@ -24,11 +24,14 @@ async def unshorten_url(payload: UnshortenRequest):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Short URL is required")
         
     try:
-        original_url = resolve_short_url(payload.shortUrl)
+        short_url = normalize_url(payload.shortUrl)
+        original_url = resolve_short_url(short_url)
         if not original_url:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Short link not found")
         return UnshortenResponse(originalUrl=original_url)
     except HTTPException:
         raise
+    except ValueError as err:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(err))
     except Exception as err:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Server error processing request")

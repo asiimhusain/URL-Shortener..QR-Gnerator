@@ -1,5 +1,5 @@
 /**
- * TinyURL Platform Core Logic
+ * TnyURL Platform Core Logic
  */
 
 /* --- Theme Management (Dark Theme Default) --- */
@@ -37,6 +37,15 @@ function toggleMobileNav() {
 }
 
 /* --- Toast Notifications (Disabled per design specification) --- */
+function setAddressInvalid(input, invalid) {
+  document.getElementById("urlInputError").textContent = invalid ? "Invalid Address" : "";
+  if (invalid) {
+    input.setAttribute("aria-invalid", "true");
+  } else {
+    input.removeAttribute("aria-invalid");
+  }
+}
+
 function showToast(message, type = 'info') {
   return;
 }
@@ -47,14 +56,22 @@ function initSubtleCanvas() {
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d', { alpha: true });
-  let w = window.innerWidth;
-  let h = window.innerHeight;
-  canvas.width = w;
-  canvas.height = h;
+  const scale = Number(getComputedStyle(document.body).getPropertyValue('--app-scale'));
+  let w;
+  let h;
+
+  function resizeCanvas() {
+    const bounds = canvas.getBoundingClientRect();
+    w = canvas.width = Math.round(bounds.width);
+    h = canvas.height = Math.round(bounds.height);
+  }
+
+  resizeCanvas();
 
   const count = 135; // 5x dense background particles
-  const maxDistSq = 120 * 120; // 14400 max line connection distance
-  const mouseRadius = 130;
+  const maxDist = 120 * scale;
+  const maxDistSq = maxDist * maxDist;
+  const mouseRadius = 130 * scale;
   const mouseRadiusSq = mouseRadius * mouseRadius;
 
   const mouse = { x: -1000, y: -1000 };
@@ -123,7 +140,7 @@ function initSubtleCanvas() {
 
       ctx.fillStyle = `rgba(${particleColor}, 0.28)`;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 1.35, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, 1.35 * scale, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -137,8 +154,8 @@ function initSubtleCanvas() {
 
         if (distSq < maxDistSq) {
           const dist = Math.sqrt(distSq);
-          ctx.strokeStyle = `rgba(${strokeColor}, ${(1 - dist / 120) * 0.055})`;
-          ctx.lineWidth = 0.55;
+          ctx.strokeStyle = `rgba(${strokeColor}, ${(1 - dist / maxDist) * 0.055})`;
+          ctx.lineWidth = 0.55 * scale;
           ctx.beginPath();
           ctx.moveTo(pi.x, pi.y);
           ctx.lineTo(pj.x, pj.y);
@@ -166,10 +183,7 @@ function initSubtleCanvas() {
   let resizeTimeout;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }, 150);
+    resizeTimeout = setTimeout(resizeCanvas, 150);
   });
 }
 

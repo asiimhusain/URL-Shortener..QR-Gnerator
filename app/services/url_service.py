@@ -1,25 +1,46 @@
-import string
+import re
 import secrets
+import string
+from ipaddress import ip_address
 from urllib.parse import urlparse
 from app.database import get_db
 
 ALPHABET = string.ascii_letters + string.digits
+DOMAIN_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", re.IGNORECASE)
+INVALID_URL = "Please enter a valid HTTP or HTTPS URL"
 
 def generate_short_id(length: int = 6) -> str:
     return "".join(secrets.choice(ALPHABET) for _ in range(length))
 
 def normalize_url(url: str) -> str:
     url = url.strip()
-    if not url:
-        raise ValueError("URL cannot be empty")
-    
-    if not (url.startswith("http://") or url.startswith("https://")):
+    if not url or any(char.isspace() or ord(char) < 32 or char in "\\\x7f" for char in url):
+        raise ValueError(INVALID_URL)
+    if not re.match(r"^[a-z][a-z0-9+.-]*://", url, re.IGNORECASE):
         url = "https://" + url
 
-    parsed = urlparse(url)
-    if not parsed.netloc:
-        raise ValueError("Invalid URL format")
-        
+    try:
+        parsed = urlparse(url)
+        hostname = parsed.hostname
+        port = parsed.port
+        if (
+            parsed.scheme not in {"http", "https"} or not hostname
+            or parsed.username is not None or port == 0
+        ):
+            raise ValueError
+        try:
+            ip_address(hostname)
+        except ValueError:
+            domain = hostname.encode("idna").decode("ascii").removesuffix(".")
+            labels = domain.split(".")
+            if domain.lower() != "localhost" and (
+                len(domain) > 253 or len(labels) < 2 or labels[-1].isdigit()
+                or not all(DOMAIN_LABEL.fullmatch(label) for label in labels)
+            ):
+                raise ValueError
+    except (ValueError, UnicodeError):
+        raise ValueError(INVALID_URL) from None
+
     return url
 
 def create_short_link(original_url: str, base_url: str) -> tuple[str, str]:
@@ -46,9 +67,6 @@ def create_short_link(original_url: str, base_url: str) -> tuple[str, str]:
 
 def extract_short_id(input_str: str) -> str:
     input_str = input_str.strip()
-    if not input_str:
-        return ""
-    
     # If it's a URL, extract the last path segment
     if "/" in input_str:
         parsed = urlparse(input_str)
@@ -72,11 +90,10 @@ def resolve_short_url(short_url_input: str) -> str | None:
     
     if link:
         url = (link.get("originalUrl") or link.get("original_url") or "").strip()
-        if not url:
+        try:
+            return normalize_url(url)
+        except ValueError:
             return None
-        if not (url.startswith("http://") or url.startswith("https://")):
-            url = "https://" + url
-        return url
     return None
 
 

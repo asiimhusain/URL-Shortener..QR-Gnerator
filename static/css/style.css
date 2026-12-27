@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TinyURL Platform - Google Antigravity Design System
+   TnyURL Platform - Google Antigravity Design System
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
@@ -77,10 +77,9 @@
 /* Fixed Background Canvas */
 #nokey {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 0;
 }
@@ -91,7 +90,9 @@ html {
 }
 
 body {
-  min-height: 100vh;
+  --app-scale: 0.9025;
+  zoom: var(--app-scale);
+  min-height: calc(100vh / var(--app-scale));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -139,6 +140,12 @@ body {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  position: relative;
+  /* The header is capped at 1200px and has 28px of side padding. */
+  inset-inline-start: calc(-1 * min(
+    100px / var(--app-scale),
+    20px + max(0px, (100vw / var(--app-scale) - 1200px) / 2)
+  ));
 }
 
 .ag-brand {
@@ -197,6 +204,16 @@ body {
   display: flex;
   align-items: center;
   gap: 28px;
+}
+
+@media (min-width: 769px) {
+  .ag-header-right {
+    position: relative;
+    inset-inline-end: calc(-1 * min(
+      80px / var(--app-scale),
+      20px + max(0px, (100vw / var(--app-scale) - 1200px) / 2)
+    ));
+  }
 }
 
 .ag-nav-links {
@@ -272,7 +289,7 @@ body {
 }
 
 .ag-hero-title {
-  font-size: clamp(1.4rem, 3.2vw, 2.5rem);
+  font-size: calc(clamp(1.4rem, 3.2vw, 2.5rem) - 4px / var(--app-scale));
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -295,6 +312,8 @@ body {
 
 /* Open Input Bar Group */
 .ag-pill-input-group {
+  --input-height: 42px;
+  --input-box-height: calc(var(--input-height) - 4px / var(--app-scale));
   display: flex;
   align-items: center;
   gap: 12px;
@@ -313,7 +332,7 @@ body {
 .ag-input-field {
   flex: 1;
   min-width: 0;
-  height: 42px;
+  height: var(--input-box-height);
   font-size: 0.95rem;
   font-family: inherit;
   font-weight: 500;
@@ -327,6 +346,14 @@ body {
   color: var(--text-subtle);
 }
 
+.ag-input-error {
+  min-height: 1.25rem;
+  margin: 6px 14px 0;
+  color: #ff8585;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
 /* Action Cluster (Scan Icon & SUBMIT Action grouped tightly) */
 .ag-action-cluster {
   display: flex;
@@ -338,7 +365,7 @@ body {
 /* Modern Minimalist QR Scan Icon Control */
 .ag-scan-icon-btn {
   width: 36px;
-  height: 36px;
+  height: min(36px, var(--input-box-height));
   border-radius: 8px;
   background: transparent;
   border: none;
@@ -383,9 +410,31 @@ body {
   text-decoration: none;
 }
 
+.ag-submit-action.ag-action-filled,
+.ag-submit-action.ag-submit-icon-button {
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+}
+
+.ag-submit-action.ag-action-filled {
+  background-color: #c9c9c9;
+  color: #262626;
+}
+
 .ag-submit-action:hover {
   opacity: 0.75;
   transform: translateY(-1px);
+}
+
+.ag-submit-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.ag-submit-action:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 /* Result Card */
@@ -541,10 +590,7 @@ body {
 .ag-modal-backdrop {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   background: rgba(9, 9, 11, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -687,6 +733,7 @@ body {
 
 @media (max-width: 580px) {
   .ag-pill-input-group {
+    --input-height: 40px;
     flex-wrap: wrap;
     border-radius: 12px;
     padding: 10px;
@@ -695,7 +742,6 @@ body {
 
   .ag-input-field {
     width: 100%;
-    height: 40px;
   }
 
   .ag-result-row {
