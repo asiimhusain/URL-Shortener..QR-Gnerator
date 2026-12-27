@@ -175,12 +175,6 @@ body {
   flex-shrink: 0;
 }
 
-.ag-byline {
-  font-size: calc(0.85rem - 1px);
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
 /* Clickable Author Link (No Underline on Normal or Hover, Color #A7D934) */
 .ag-author-link,
 .ag-author-link:hover,
